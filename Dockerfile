@@ -19,12 +19,13 @@ FROM node:24-alpine
 WORKDIR /app
 
 ENV NODE_ENV=production
+# Railway enruta el dominio al puerto 8080; main.ts lee process.env.PORT
+ENV PORT=8080
 
 COPY --from=build /app/package.json /app/package-lock.json ./
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 
-# Puerto de la app (main.ts usa process.env.PORT ?? 3000)
-EXPOSE 3000
+EXPOSE 8080
 
 CMD ["node", "dist/main"]
